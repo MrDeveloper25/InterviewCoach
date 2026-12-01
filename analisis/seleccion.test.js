@@ -155,3 +155,64 @@ test('toItems: 15 min fácil, 25 media y valor 100 - puntaje (50 sin historial)'
   assert.strictEqual(byId['dos-suma'].value, 10);
   assert.strictEqual(byId['parentesis-validos'].value, 50);
 });
+
+// ---------- Divide y vencerás: meet in the middle (entrega final) ----------
+
+test('meet in the middle: caso a mano, vacío y presupuesto 0', () => {
+  const r = sel.meetInTheMiddle(handCase, 45);
+  assert.deepStrictEqual(r.ids, ['b', 'c']);
+  assert.strictEqual(r.value, 190);
+  assert.deepStrictEqual(sel.meetInTheMiddle(handCase, 0).ids, []);
+  assert.deepStrictEqual(sel.meetInTheMiddle([], 50).ids, []);
+  assert.deepStrictEqual(sel.meetInTheMiddle([{ id: 'u', minutes: 5, value: 7 }], 5).ids, ['u']);
+});
+
+test('meet in the middle coincide con la fuerza bruta (valor y minutos) en 200 instancias de hasta 18 problemas', () => {
+  for (let seed = 1; seed <= 200; seed++) {
+    const n = seed % 19;
+    const inst = seed % 2 ? gen.uniform(n, seed) : gen.realistic(n, seed);
+    const bf = sel.bruteForce(inst.items, inst.budget);
+    const mm = sel.meetInTheMiddle(inst.items, inst.budget);
+    assert.strictEqual(mm.value, bf.value, 'semilla ' + seed);
+    assert.strictEqual(mm.minutes, bf.minutes, 'semilla ' + seed);
+    const picked = inst.items.filter((it) => mm.ids.includes(it.id));
+    assert.strictEqual(picked.reduce((s, it) => s + it.value, 0), mm.value);
+    assert.strictEqual(picked.reduce((s, it) => s + it.minutes, 0), mm.minutes);
+    assert.ok(mm.minutes <= inst.budget);
+  }
+});
+
+test('meet in the middle coincide con la PD con n = 36, donde la fuerza bruta ya no es práctica', () => {
+  for (let seed = 1; seed <= 3; seed++) {
+    const inst = gen.uniform(36, 900 + seed);
+    const mm = sel.meetInTheMiddle(inst.items, inst.budget);
+    const dp = sel.dynamicProgramming(inst.items, inst.budget);
+    assert.strictEqual(mm.value, dp.value);
+    assert.strictEqual(mm.minutes, dp.minutes);
+  }
+});
+
+test('meet in the middle revisa 2^⌊n/2⌋ + 2^⌈n/2⌉ subconjuntos y rechaza más de 44', () => {
+  for (const n of [0, 1, 7, 12]) {
+    const { items, budget } = gen.uniform(n, 3);
+    const expected = 2 ** Math.floor(n / 2) + 2 ** Math.ceil(n / 2);
+    assert.strictEqual(sel.meetInTheMiddle(items, budget).subsetsChecked, expected);
+  }
+  const { items, budget } = gen.uniform(45, 1);
+  assert.throws(() => sel.meetInTheMiddle(items, budget), RangeError);
+});
+
+test('meet in the middle con el banco real da el mismo resultado que la fuerza bruta', () => {
+  const items = sel.toItems(problems, history);
+  for (const T of [45, 90]) {
+    const bf = sel.bruteForce(items, T), mm = sel.meetInTheMiddle(items, T);
+    assert.strictEqual(mm.value, bf.value);
+    assert.strictEqual(mm.minutes, bf.minutes);
+  }
+});
+
+test('merge sort ordena índices de forma estable', () => {
+  const key = new Float64Array([5, 1, 3, 1, 9, 0, 3]);
+  const idx = sel.mergeSortBy(new Uint32Array([0, 1, 2, 3, 4, 5, 6]), key);
+  assert.deepStrictEqual(Array.from(idx), [5, 1, 3, 2, 6, 0, 4]);
+});
