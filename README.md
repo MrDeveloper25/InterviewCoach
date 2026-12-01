@@ -10,6 +10,15 @@
 
 * URL del Repositorio: https://github.com/MrDeveloper25/InterviewCoach
 * URL del Tablero (GitHub Project): https://github.com/users/MrDeveloper25/projects/12
+* Despliegue: https://interviewcoach-drab.vercel.app
+
+## Proyecto algorítmico final (Análisis de Algoritmos 2026B)
+
+Selección de problemas para el simulacro como mochila 0/1, resuelta con cuatro estrategias del curso: fuerza bruta, voraz, programación dinámica y divide y vencerás (meet in the middle).
+
+* **Página pública del reporte:** https://interviewcoach-drab.vercel.app/reporte/
+* **Reporte breve:** [`docs/reporte-final.md`](docs/reporte-final.md)
+* **Código, pruebas, experimentos y gráficas:** [`analisis/`](analisis/README.md)
 
 ## Descripción
 
