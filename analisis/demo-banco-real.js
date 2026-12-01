@@ -1,4 +1,4 @@
-// Corre las tres estrategias con los 8 problemas reales del banco y un historial de ejemplo.
+// Corre las cuatro estrategias con los 8 problemas reales del banco y un historial de ejemplo.
 // Uso: node analisis/demo-banco-real.js
 const sel = require('./seleccion');
 const { problems } = require('../data/problems');
@@ -15,7 +15,8 @@ for (const budget of [45, 90]) {
   const rows = [
     ['Fuerza bruta', sel.bruteForce(items, budget)],
     ['Voraz', sel.greedy(items, budget)],
-    ['Programación dinámica', sel.dynamicProgramming(items, budget)]
+    ['Programación dinámica', sel.dynamicProgramming(items, budget)],
+    ['Divide y vencerás (meet in the middle)', sel.meetInTheMiddle(items, budget)]
   ].map(([estrategia, r]) => ({ estrategia, problemas: r.ids.join(', '), valor: r.value, minutos: r.minutes }));
   console.table(rows);
 }

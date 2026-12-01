@@ -1,4 +1,4 @@
-"""Genera las gráficas y el resumen del Checkpoint 2 a partir de analisis/resultados/*.csv.
+"""Genera las gráficas y el resumen (Checkpoint 2 y entrega final) a partir de analisis/resultados/*.csv.
 
 Uso: python3 analisis/graficas.py   (requiere pandas y matplotlib)
 """
@@ -17,9 +17,9 @@ OUT.mkdir(exist_ok=True)
 
 # Colores categóricos en orden fijo (validados para daltonismo); cada serie además
 # lleva su propio marcador y etiqueta directa, así la identidad no depende solo del color.
-COLOR = {"fuerza_bruta": "#257de0", "pd": "#f47230", "voraz": "#00b894"}
-MARK = {"fuerza_bruta": "o", "pd": "s", "voraz": "^"}
-NAME = {"fuerza_bruta": "Fuerza bruta", "pd": "Programación dinámica", "voraz": "Voraz"}
+COLOR = {"fuerza_bruta": "#257de0", "pd": "#f47230", "voraz": "#00b894", "dyv_mitm": "#8e44ad"}
+MARK = {"fuerza_bruta": "o", "pd": "s", "voraz": "^", "dyv_mitm": "D"}
+NAME = {"fuerza_bruta": "Fuerza bruta", "pd": "Programación dinámica", "voraz": "Voraz", "dyv_mitm": "DyV (meet in the middle)"}
 TEXT, GRID = "#1f1f1f", "#e3e3e3"
 
 plt.rcParams.update({
@@ -40,11 +40,11 @@ def med(df, by):
     return df.groupby(by, as_index=False)["ms"].median()
 
 
-# G1. Tiempo contra n, escala logarítmica, las tres estrategias.
+# G1. Tiempo contra n, escala logarítmica, las cuatro estrategias.
 e1 = pd.read_csv(RES / "e1_tiempo_vs_n.csv")
 m1 = med(e1, ["n", "estrategia"])
 fig, ax = plt.subplots(figsize=(8, 4.8))
-for key in ["fuerza_bruta", "pd", "voraz"]:
+for key in ["fuerza_bruta", "dyv_mitm", "pd", "voraz"]:
     d = m1[m1.estrategia == key]
     line(ax, d.n, d.ms, key)
 ax.set_yscale("log")
@@ -52,9 +52,9 @@ ax.set_xlabel("n (número de problemas)")
 ax.set_ylabel("tiempo por ejecución (ms, escala log)")
 ax.set_title("Tiempo contra n (mediana de 5 instancias, T = 40 % del tiempo total)", color=TEXT, loc="left")
 ax.axvline(8, color="#9c9c9c", linestyle=":", linewidth=1)
-ax.text(8.2, ax.get_ylim()[1] * 0.5, "banco real (n = 8)", color="#5c5c5c", fontsize=9)
+ax.text(8.2, ax.get_ylim()[0] * 1.6, "banco real (n = 8)", color="#5c5c5c", fontsize=9)
 ax.legend(frameon=False, loc="upper left")
-ax.set_xlim(right=m1.n.max() + 5)
+ax.set_xlim(right=m1.n.max() + 9)
 fig.savefig(OUT / "g1_tiempo_vs_n.png")
 plt.close(fig)
 
@@ -115,6 +115,39 @@ fig.suptitle("Calidad de la estrategia voraz (1000 instancias por punto)", color
 fig.savefig(OUT / "g4_calidad_voraz.png")
 plt.close(fig)
 
+# G5. Meet in the middle contra PD con n de 20 a 40.
+e5 = pd.read_csv(RES / "e5_mitm_vs_pd_n.csv")
+m5 = med(e5, ["n", "estrategia"])
+fig, ax = plt.subplots(figsize=(8, 4.8))
+for key in ["dyv_mitm", "pd"]:
+    d = m5[m5.estrategia == key]
+    line(ax, d.n, d.ms, key)
+ax.set_yscale("log")
+ax.set_xlabel("n (número de problemas)")
+ax.set_ylabel("tiempo por ejecución (ms, escala log)")
+ax.set_title("Exactas con n de 20 a 40: DyV crece como 2^(n/2); la PD casi no cambia", color=TEXT, loc="left")
+ax.legend(frameon=False, loc="upper left")
+ax.set_xlim(right=m5.n.max() + 9)
+fig.savefig(OUT / "g5_mitm_vs_pd_n.png")
+plt.close(fig)
+
+# G6. Meet in the middle contra PD con n = 30 y T creciente (log-log).
+e6 = pd.read_csv(RES / "e6_mitm_vs_pd_T.csv")
+m6 = e6.groupby(["factor", "estrategia"], as_index=False)[["T", "ms"]].median()
+fig, ax = plt.subplots(figsize=(8, 4.8))
+for key in ["dyv_mitm", "pd"]:
+    d = m6[m6.estrategia == key]
+    line(ax, d["T"], d.ms, key)
+ax.set_xscale("log")
+ax.set_yscale("log")
+ax.set_xlabel("T (escala log; minutos escalados ×1 … ×10 000)")
+ax.set_ylabel("tiempo por ejecución (ms, escala log)")
+ax.set_title("n = 30 fijo: la PD depende de T y la DyV no", color=TEXT, loc="left")
+ax.legend(frameon=False, loc="upper left")
+ax.set_xlim(right=m6["T"].max() * 12)
+fig.savefig(OUT / "g6_mitm_vs_pd_T.png")
+plt.close(fig)
+
 # Resumen en Markdown con las tablas de medianas.
 def table(df):
     cols = list(df.columns)
@@ -123,15 +156,21 @@ def table(df):
     return "\n".join(rows)
 
 p1 = m1.pivot(index="n", columns="estrategia", values="ms").reset_index()
-p1 = p1[["n", "fuerza_bruta", "voraz", "pd"]].round(4)
+p1 = p1[["n", "fuerza_bruta", "dyv_mitm", "voraz", "pd"]].round(4)
 p2 = m2.pivot(index="n", columns="estrategia", values="ms").reset_index()[["n", "voraz", "pd"]].round(4)
 m3r = m3.round(3)
+p5 = m5.pivot(index="n", columns="estrategia", values="ms").reset_index()[["n", "dyv_mitm", "pd"]].round(4)
+p6 = m6.pivot_table(index="factor", columns="estrategia", values="ms").reset_index()
+p6.insert(1, "T", m6[m6.estrategia == "pd"]["T"].values)
+p6 = p6[["factor", "T", "dyv_mitm", "pd"]].round(4)
 (BASE / "resultados" / "resumen.md").write_text(
     "# Resumen de resultados (medianas, ms por ejecución)\n\n"
     "## E1. Tiempo contra n\n\n" + table(p1) + "\n\n"
     "## E2. n grande\n\n" + table(p2) + "\n\n"
     "## E3. PD con n = 100 y T creciente\n\n" + table(m3r) + "\n\n"
-    "## E4. Calidad de la voraz\n\n" + table(e4) + "\n",
+    "## E4. Calidad de la voraz\n\n" + table(e4) + "\n\n"
+    "## E5. Meet in the middle y PD, n de 20 a 40\n\n" + table(p5) + "\n\n"
+    "## E6. Meet in the middle y PD, n = 30 y T creciente\n\n" + table(p6) + "\n",
     encoding="utf-8",
 )
 print("Gráficas en", OUT)

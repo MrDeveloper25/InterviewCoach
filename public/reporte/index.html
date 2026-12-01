@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InterviewCoach · Reporte del proyecto algorítmico final 2026B</title>
+<meta name="description" content="Selección de problemas para un simulacro de entrevista como mochila 0/1: fuerza bruta, voraz, programación dinámica y divide y vencerás comparados con mediciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6fa;--panel:#fff;--ink:#0f1b3d;--mute:#5b6485;--line:#dde1ee;--acc:#e8890c;--ok:#0b8a7a;--bad:#c2410c;--code:#101735;--codeink:#e6eaff;
+  --bf:#257de0;--dyv:#8e44ad;--pd:#f47230;--gr:#00b894}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Bricolage Grotesque',system-ui,sans-serif}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+a:hover{color:var(--acc)}
+code,.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em}
+nav{position:sticky;top:0;z-index:5;background:rgba(245,246,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1080px;margin:0 auto;padding:.6rem 1.25rem;display:flex;gap:1.1rem;overflow-x:auto;white-space:nowrap;font-size:.9rem}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+nav b{color:var(--ink);margin-right:.4rem}
+header{background:var(--ink);color:#e8ecf8}
+header .in{max-width:1080px;margin:0 auto;padding:3.5rem 1.25rem 3rem}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#f5a524}
+h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.08;margin:.6rem 0 1rem;font-weight:800;max-width:20ch}
+header p.lead{font-size:1.15rem;max-width:62ch;color:#c4cbe6;margin:0 0 1.6rem}
+.links{display:flex;flex-wrap:wrap;gap:.6rem}
+.links a{border:1px solid #3a4778;border-radius:10px;padding:.5rem .9rem;text-decoration:none;font-weight:600;font-size:.95rem}
+.links a.main{background:#f5a524;color:#1a1100;border-color:#f5a524}
+.links a:hover{color:inherit;border-color:#f5a524}
+main{max-width:1080px;margin:0 auto;padding:0 1.25rem 4rem}
+section{padding-top:3rem}
+h2{font-size:1.75rem;margin:0 0 .3rem;font-weight:800}
+h2 .n{font-family:'JetBrains Mono',monospace;color:var(--acc);font-size:1rem;margin-right:.5rem;vertical-align:middle}
+h3{font-size:1.15rem;margin:1.8rem 0 .4rem}
+p{max-width:72ch}
+.sub{color:var(--mute);margin-top:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.25rem 1.4rem;overflow-wrap:anywhere}
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.stat .v{font-size:2rem;font-weight:800;line-height:1.1}
+.stat .l{color:var(--mute);font-size:.92rem}
+.team li{margin:.15rem 0}
+.algo{border-top:4px solid var(--c)}
+.algo h3{margin-top:0}
+.algo .cx{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--mute)}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;border-radius:999px;padding:.1rem .55rem;margin-right:.3rem;border:1px solid var(--line)}
+.yes{color:var(--ok);border-color:var(--ok)}.no{color:var(--bad);border-color:var(--bad)}
+.tbl{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem;background:var(--panel)}
+th,td{padding:.5rem .7rem;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:600;color:var(--mute);background:#eef0f7}
+td:first-child,th:first-child{text-align:left}
+td.l,th.l{text-align:left;white-space:normal}
+tr.hl td{background:#fff6e8}
+figure{margin:1.2rem 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem}
+figure img{width:100%;height:auto;display:block}
+figcaption{color:var(--mute);font-size:.92rem;margin-top:.6rem}
+.take{border-left:4px solid var(--acc);background:var(--panel);padding:.8rem 1.1rem;border-radius:0 10px 10px 0;margin:1rem 0;max-width:80ch}
+pre{background:var(--code);color:var(--codeink);border-radius:10px;padding:1rem;overflow-x:auto;font-size:.85rem;line-height:1.55}
+.tl{list-style:none;padding:0;margin:1rem 0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:.2rem 0 1rem 1.3rem}
+.tl li::before{content:"";position:absolute;left:-7px;top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.tl .d{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--mute)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
+footer .in{max-width:1080px;margin:0 auto;padding:1.5rem 1.25rem}
+@media print{nav{display:none}header{background:#fff;color:#000}header p.lead{color:#333}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+<b>InterviewCoach · Reporte</b>
+<a href="#problema">Problema</a><a href="#estrategias">Estrategias</a><a href="#metodologia">Metodología</a>
+<a href="#resultados">Resultados</a><a href="#comparacion">Comparación</a><a href="#temas">Temas del curso</a>
+<a href="#evidencias">Evidencias</a><a href="#enlaces">Enlaces</a>
+</div></nav>
+
+<header><div class="in">
+<div class="kicker">Proyecto algorítmico final · Análisis de Algoritmos · 2026B</div>
+<h1>¿Qué problemas meter en un simulacro de entrevista?</h1>
+<p class="lead">InterviewCoach arma simulacros de entrevista técnica. Con un tiempo límite <i>T</i>, la plataforma tiene que elegir los problemas que más ayudan al estudiante. Lo modelamos como una <b>mochila 0/1</b> y comparamos cuatro estrategias del curso con mediciones reproducibles.</p>
+<div class="links">
+<a class="main" href="/">Abrir la app desplegada</a>
+<a href="https://github.com/MrDeveloper25/InterviewCoach">Repositorio en GitHub</a>
+<a href="https://github.com/MrDeveloper25/InterviewCoach/tree/main/analisis">Código del análisis</a>
+<a href="#resultados">Ir a los resultados</a>
+</div>
+</div></header>
+
+<main>
+
+<section id="problema">
+<h2><span class="n">01</span>Problema y equipo</h2>
+<div class="grid g2">
+<div>
+<p>InterviewCoach es una plataforma web para practicar entrevistas técnicas de algoritmos con el formato aproximado de Google y Amazon: simulacro cronometrado, editor, ejecución contra casos de prueba, pistas y un panel de progreso por tema.</p>
+<p>El problema algorítmico es <b>elegir qué problemas del banco incluir en un simulacro</b>. Cada problema dura un tiempo estimado (15 min si es fácil, 25 min si es media) y tiene un <b>valor</b> que mide cuánto le sirve al estudiante: <code>100 − puntaje del tema en su historial</code> (50 si todavía no hay historial). Se busca el subconjunto de <b>mayor valor</b> cuya duración total no pase de <b>T</b>. A igual valor gana el que usa menos minutos.</p>
+<p><b>Por qué importa.</b> Si se elige mal, el simulacro gasta el tiempo en temas que el estudiante ya domina. Es la mochila 0/1, un problema NP-completo, así que vale la pena comparar estrategias exactas y aproximadas.</p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Integrantes</h3>
+<ul class="team">
+<li>Arturo Said González Mercado</li>
+<li>José Eduardo González Hernández</li>
+<li>Leonardo Axel Luna Nochebuena</li>
+</ul>
+<h3>Formalización</h3>
+<p style="margin:0">Dados <i>n</i> problemas con minutos <i>wᵢ</i> y valor <i>vᵢ</i>, y un presupuesto <i>T</i>:<br>
+maximizar Σ <i>vᵢ·xᵢ</i> sujeto a Σ <i>wᵢ·xᵢ</i> ≤ <i>T</i>, con <i>xᵢ</i> ∈ {0, 1}.</p>
+</div>
+</div>
+</section>
+
+<section id="estrategias">
+<h2><span class="n">02</span>Estrategias implementadas</h2>
+<p class="sub">Las cuatro están en <a href="https://github.com/MrDeveloper25/InterviewCoach/blob/main/analisis/seleccion.js"><code>analisis/seleccion.js</code></a> y reciben la misma entrada.</p>
+<div class="grid g4">
+<div class="card algo" style="--c:var(--bf)"><h3>Fuerza bruta</h3>
+<p>Recorre los 2ⁿ subconjuntos con una máscara de bits y se queda con el mejor que cabe.</p>
+<p class="cx">Θ(n·2ⁿ) tiempo · O(n) espacio</p>
+<span class="tag yes">exacta</span><span class="tag">U2</span></div>
+<div class="card algo" style="--c:var(--gr)"><h3>Voraz</h3>
+<p>Ordena por razón valor/minuto y toma cada problema que todavía quepa.</p>
+<p class="cx">Θ(n log n) tiempo · O(n) espacio</p>
+<span class="tag no">no siempre óptima</span><span class="tag">U5</span></div>
+<div class="card algo" style="--c:var(--pd)"><h3>Programación dinámica</h3>
+<p><code>best[t]</code> = mayor valor con ≤ t minutos, una fila y una tabla de bits para reconstruir la respuesta.</p>
+<p class="cx">Θ(n·T) tiempo · Θ(n·T) bits</p>
+<span class="tag yes">exacta</span><span class="tag">U4</span></div>
+<div class="card algo" style="--c:var(--dyv)"><h3>Divide y vencerás</h3>
+<p><i>Meet in the middle</i>: divide en dos mitades, enumera cada una y combina ordenando con merge sort y usando búsqueda binaria.</p>
+<p class="cx">Θ(2^(n/2)·n) tiempo · Θ(2^(n/2)) espacio</p>
+<span class="tag yes">exacta</span><span class="tag">U3</span></div>
+</div>
+
+<h3>Qué cambió entre una estrategia y otra</h3>
+<ul>
+<li><b>Fuerza bruta → PD.</b> El mejor valor con los primeros <i>i</i> problemas y <i>t</i> minutos solo depende de <i>i − 1</i> problemas con <i>t</i> o <i>t − wᵢ</i> minutos. Como esos subproblemas se repiten, la PD los guarda y deja de depender de 2ⁿ. A cambio, depende de <b>T</b>: es <b>pseudopolinomial</b>.</li>
+<li><b>Fuerza bruta → DyV.</b> En lugar de 2ⁿ combinaciones se enumeran dos mitades de 2^(n/2). La combinación ya no prueba todas las parejas: para cada subconjunto de la mitad A, una búsqueda binaria en B (ordenada y con el mejor valor por prefijo) encuentra la mejor pareja que cabe. Sigue siendo exacta y <b>no depende de T</b>.</li>
+<li><b>Exactas → Voraz.</b> Renuncia a la garantía de optimalidad a cambio de velocidad. Con el banco real y 45 minutos toma primero dos problemas fáciles de razón 3.33, ya no le cabe <i>contar islas</i> y obtiene <b>110</b> en lugar de <b>130</b>.</li>
+</ul>
+<pre>// Combinar en meet in the middle (fragmento)
+for (let a = 0; a &lt; A.size; a++) {
+  const left = budget - A.minutes[a];          // minutos que le quedan a la mitad B
+  if (left &lt; 0) continue;
+  let lo = 0, hi = B.size - 1;                 // búsqueda binaria en B ordenada por minutos
+  while (lo &lt; hi) { const mid = (lo + hi + 1) &gt;&gt;&gt; 1;
+    if (B.minutes[order[mid]] &lt;= left) lo = mid; else hi = mid - 1; }
+  const b = prefixBest[lo];                    // mejor valor de B que cabe en 'left'
+  // ... se queda con la mejor pareja (a, b)
+}</pre>
+</section>
+
+<section id="metodologia">
+<h2><span class="n">03</span>Metodología experimental</h2>
+<div class="grid g2">
+<div>
+<h3 style="margin-top:.5rem">Casos de prueba</h3>
+<ul>
+<li><b>Banco real:</b> los 8 problemas de InterviewCoach, con un historial de ejemplo y T = 45 y 90 min.</li>
+<li><b>Instancias realistas:</b> problemas de 15, 25 o 40 min y valor entero de 0 a 100.</li>
+<li><b>Instancias generales:</b> minutos de 1 a 60 y valor de 1 a 100.</li>
+<li>En todas, T = 40 % del tiempo total. Se generan con <b>semilla fija</b> (mulberry32), así que se pueden repetir exactamente.</li>
+</ul>
+<h3>Corrección</h3>
+<ul>
+<li><b>67 pruebas automáticas</b> (<code>npm test</code>), todas en verde.</li>
+<li>La PD y la DyV se comparan contra la fuerza bruta en 100 y 200 instancias. La fuerza bruta, contra una versión recursiva independiente.</li>
+<li>Con n = 36 (donde la fuerza bruta ya no es práctica), la DyV se compara contra la PD.</li>
+</ul>
+</div>
+<div>
+<h3 style="margin-top:.5rem">Métricas</h3>
+<ul>
+<li><b>Tiempo:</b> ms por ejecución. Cada medición repite la función hasta juntar ≥ 20 ms, en 5 tandas, y toma la mediana. Luego se toma la mediana de 5 instancias por punto. Hay una llamada de calentamiento del JIT antes de medir.</li>
+<li><b>Calidad de la voraz:</b> valor voraz ÷ valor óptimo y % de instancias en que es óptima, con 1000 instancias por punto.</li>
+</ul>
+<h3>Entorno</h3>
+<p>Node v22.23.5 · Intel Xeon 2.10 GHz, 2 núcleos · Linux. Los tiempos absolutos dependen de la máquina; lo comparable son las tendencias.</p>
+</div>
+</div>
+<div class="tbl"><table>
+<tr><th>Exp.</th><th class="l">Pregunta</th><th class="l">Estrategias</th></tr>
+<tr><td>E1</td><td class="l">¿Cómo crece el tiempo con n (2–24)?</td><td class="l">las cuatro</td></tr>
+<tr><td>E2</td><td class="l">¿Cómo escalan con n grande (50–3200)?</td><td class="l">voraz, PD</td></tr>
+<tr><td>E3</td><td class="l">Con n = 100 fijo, ¿la PD depende de T?</td><td class="l">PD</td></tr>
+<tr><td>E4</td><td class="l">¿Qué tan cerca del óptimo queda la voraz?</td><td class="l">voraz vs PD</td></tr>
+<tr><td>E5</td><td class="l">Exactas con n de 20 a 40</td><td class="l">DyV, PD</td></tr>
+<tr><td>E6</td><td class="l">Con n = 30 fijo y T de 324 a 3 240 000, ¿cuándo conviene cada exacta?</td><td class="l">DyV, PD</td></tr>
+</table></div>
+<p>Para reproducir: <code>npm test</code> · <code>node analisis/experimento.js</code> (~2 min) · <code>python3 analisis/graficas.py</code>. Los CSV crudos están en <a href="https://github.com/MrDeveloper25/InterviewCoach/tree/main/analisis/resultados">analisis/resultados</a> (y en la sección de evidencias).</p>
+</section>
+
+<section id="resultados">
+<h2><span class="n">04</span>Resultados</h2>
+<div class="grid g4" style="margin:1rem 0 .5rem">
+<div class="card stat"><div class="v">~92 800×</div><div class="l">PD más rápida que la fuerza bruta con n = 24 (0.019 ms vs 1.8 s)</div></div>
+<div class="card stat"><div class="v">~3 300×</div><div class="l">DyV más rápida que la fuerza bruta con n = 24, también exacta</div></div>
+<div class="card stat"><div class="v">T ≈ 10⁵</div><div class="l">punto donde la DyV empieza a ganarle a la PD (n = 30)</div></div>
+<div class="card stat"><div class="v">48 %</div><div class="l">en el peor caso la voraz obtuvo solo el 48 % del valor óptimo (n = 5)</div></div>
+</div>
+
+<h3>Banco real (n = 8)</h3>
+<div class="tbl"><table>
+<tr><th>Estrategia</th><th>T = 45: valor</th><th>minutos</th><th>T = 90: valor</th><th>minutos</th></tr>
+<tr><td>Fuerza bruta</td><td>130</td><td>40</td><td>235</td><td>80</td></tr>
+<tr class="hl"><td>Voraz</td><td>110</td><td>45</td><td>235</td><td>80</td></tr>
+<tr><td>Programación dinámica</td><td>130</td><td>40</td><td>235</td><td>80</td></tr>
+<tr><td>Divide y vencerás</td><td>130</td><td>40</td><td>235</td><td>80</td></tr>
+</table></div>
+<p>Con 45 minutos la DyV elige <i>mejor ganancia + contar islas</i> y la PD elige <i>paréntesis + contar islas</i>. Son soluciones empatadas: mismo valor y mismos minutos.</p>
+
+<h3>E1 · Tiempo contra n, las cuatro estrategias</h3>
+<figure><img src="img/g1_tiempo_vs_n.png" alt="Gráfica logarítmica del tiempo contra n: la fuerza bruta sube en línea recta hasta 1.8 s con n = 24; la DyV sube más despacio hasta 0.55 ms; PD y voraz se mantienen por debajo de 0.02 ms.">
+<figcaption>Mediana de 5 instancias. Escala logarítmica: en ella, una recta significa crecimiento exponencial.</figcaption></figure>
+<div class="tbl"><table>
+<tr><th>n</th><th>Fuerza bruta</th><th>DyV (MITM)</th><th>Voraz</th><th>PD</th></tr>
+<tr><td>4</td><td>0.0004</td><td>0.0005</td><td>0.0005</td><td>0.0042</td></tr>
+<tr class="hl"><td>8 (banco real)</td><td>0.0055</td><td>0.0077</td><td>0.0009</td><td>0.0038</td></tr>
+<tr><td>12</td><td>0.29</td><td>0.012</td><td>0.0012</td><td>0.0083</td></tr>
+<tr><td>16</td><td>5.34</td><td>0.030</td><td>0.0015</td><td>0.0097</td></tr>
+<tr><td>20</td><td>94.2</td><td>0.121</td><td>0.0020</td><td>0.0134</td></tr>
+<tr><td>24</td><td>1 800.8</td><td>0.553</td><td>0.0027</td><td>0.0194</td></tr>
+</table></div>
+<div class="take">Cada 2 problemas más, la fuerza bruta tarda de 4 a 5 veces más, como predice Θ(n·2ⁿ). La DyV tarda unas 2 veces más, porque 2^(n/2) se duplica con cada 2 problemas: es la raíz cuadrada del costo de la fuerza bruta. Con el banco real (n = 8) todas tardan menos de 0.01 ms.</div>
+
+<h3>E2 · n grande: voraz contra PD</h3>
+<figure><img src="img/g2_n_grande.png" alt="Gráfica log-log: la PD crece de 0.07 ms a 277 ms entre n = 50 y n = 3200; la voraz de 0.006 ms a 1.4 ms."></figure>
+<div class="tbl"><table>
+<tr><th>n</th><th>Voraz (ms)</th><th>PD (ms)</th></tr>
+<tr><td>100</td><td>0.015</td><td>0.25</td></tr><tr><td>400</td><td>0.092</td><td>4.05</td></tr>
+<tr><td>1600</td><td>0.60</td><td>68.8</td></tr><tr><td>3200</td><td>1.41</td><td>277.5</td></tr>
+</table></div>
+<div class="take">Como T crece junto con n, la PD crece como n² (unas 4 veces cada vez que n se duplica). La voraz crece casi lineal (n log n).</div>
+
+<h3>E3 · PD con n = 100 y T creciente</h3>
+<figure><img src="img/g3_pd_vs_T.png" alt="La PD con n fijo crece en línea recta con T: de 0.25 ms con T = 1074 a 41 ms con T = 137 472."></figure>
+<div class="take">Con el mismo número de problemas, multiplicar T por 128 multiplicó el tiempo por unos 160. La PD es lineal en T: si los tiempos se midieran en segundos (T × 60), el mismo problema costaría unas 60 veces más.</div>
+
+<h3>E4 · Calidad de la voraz</h3>
+<figure><img src="img/g4_calidad_voraz.png" alt="Dos paneles: el porcentaje de instancias en que la voraz es óptima baja de 80 % a 26-39 % al crecer n; la peor razón sube de 0.48 a 0.99."></figure>
+<div class="tbl"><table>
+<tr><th>n</th><th>% óptimo (realista)</th><th>peor razón (realista)</th><th>% óptimo (general)</th><th>peor razón (general)</th><th>razón promedio (general)</th></tr>
+<tr class="hl"><td>5</td><td>80.8</td><td>0.48</td><td>78.4</td><td>0.51</td><td>0.973</td></tr>
+<tr><td>10</td><td>71.9</td><td>0.85</td><td>63.4</td><td>0.79</td><td>0.984</td></tr>
+<tr><td>20</td><td>65.6</td><td>0.92</td><td>50.3</td><td>0.94</td><td>0.991</td></tr>
+<tr><td>50</td><td>52.3</td><td>0.98</td><td>38.0</td><td>0.98</td><td>0.997</td></tr>
+<tr><td>100</td><td>38.6</td><td>0.99</td><td>26.0</td><td>0.99</td><td>0.999</td></tr>
+</table></div>
+<div class="take">Con pocos problemas (como el banco real) la voraz suele acertar, pero cuando falla puede perder <b>hasta la mitad del valor</b>. Con muchos problemas casi nunca da el óptimo exacto, aunque queda a menos de 1–2 % de él.</div>
+
+<h3>E5 · Exactas con n de 20 a 40</h3>
+<figure><img src="img/g5_mitm_vs_pd_n.png" alt="La DyV crece de 0.12 ms con n = 20 a 276 ms con n = 40; la PD se mantiene entre 0.013 y 0.043 ms."></figure>
+<div class="tbl"><table>
+<tr><th>n</th><th>DyV (ms)</th><th>PD (ms)</th></tr>
+<tr><td>20</td><td>0.12</td><td>0.013</td></tr><tr><td>28</td><td>2.86</td><td>0.022</td></tr>
+<tr><td>32</td><td>11.9</td><td>0.028</td></tr><tr><td>40</td><td>276.4</td><td>0.043</td></tr>
+</table></div>
+<div class="take">Con tiempos en minutos (T de cientos), la PD gana con mucha diferencia. La DyV sigue siendo exponencial; solo mueve el límite práctico de n ≈ 25 a n ≈ 40.</div>
+
+<h3>E6 · n = 30 fijo y T creciente: ¿cuándo conviene la DyV?</h3>
+<figure><img src="img/g6_mitm_vs_pd_T.png" alt="La DyV se mantiene plana en unos 5.6 ms para cualquier T; la PD crece en línea recta y la cruza cerca de T = 100 000."></figure>
+<div class="tbl"><table>
+<tr><th>Factor</th><th>T</th><th>DyV (ms)</th><th>PD (ms)</th></tr>
+<tr><td>×1</td><td>324</td><td>5.57</td><td>0.027</td></tr>
+<tr><td>×100</td><td>32 400</td><td>5.78</td><td>2.25</td></tr>
+<tr class="hl"><td>×300</td><td>97 200</td><td>5.65</td><td>7.58</td></tr>
+<tr><td>×1000</td><td>324 000</td><td>5.53</td><td>23.3</td></tr>
+<tr><td>×10 000</td><td>3 240 000</td><td>5.56</td><td>240.5</td></tr>
+</table></div>
+<div class="take">La DyV <b>no depende de T</b> (siempre ~5.6 ms con n = 30). La PD sí, y la DyV le gana a partir de T ≈ 10⁵. Con T = 3.2 millones la DyV es unas 43 veces más rápida y usa mucha menos memoria que la tabla de n·T bits.</div>
+</section>
+
+<section id="comparacion">
+<h2><span class="n">05</span>Comparación y conclusiones</h2>
+<div class="tbl"><table>
+<tr><th class="l">Estrategia</th><th class="l">¿Exacta?</th><th class="l">Depende de</th><th class="l">Límite práctico medido</th><th class="l">Cuándo conviene</th></tr>
+<tr><td class="l">Fuerza bruta</td><td class="l">Sí</td><td class="l">2ⁿ</td><td class="l">n ≈ 24 (1.8 s)</td><td class="l">Referencia de corrección en las pruebas</td></tr>
+<tr><td class="l">Voraz</td><td class="l">No (hasta −52 %)</td><td class="l">n log n</td><td class="l">n = 3200 en 1.4 ms</td><td class="l">n y T enormes, y una respuesta a ~1 % del óptimo basta</td></tr>
+<tr class="hl"><td class="l"><b>Programación dinámica</b></td><td class="l">Sí</td><td class="l">n · T</td><td class="l">n = 3200 en 0.28 s con T en minutos</td><td class="l"><b>InterviewCoach hoy:</b> n pequeño y T ≤ 90 min</td></tr>
+<tr><td class="l">Divide y vencerás (MITM)</td><td class="l">Sí</td><td class="l">2^(n/2) · n, no T</td><td class="l">n ≈ 40 (0.28 s)</td><td class="l">n ≤ ~40 con T muy grande o tiempos no enteros</td></tr>
+</table></div>
+<h3>Conclusiones</h3>
+<ol>
+<li><b>Para InterviewCoach elegimos la programación dinámica.</b> Con n = 8 y T ≤ 90 llena ~720 celdas, da el óptimo garantizado, no tiene el tope de n de las exactas exponenciales y en E2 siguió en milisegundos hasta con n = 1000 o más.</li>
+<li><b>La voraz no conviene en nuestro caso.</b> Justo con n pequeño es donde más falla: en el banco real con 45 min da 110 en lugar de 130, y en E4 llegó a perder el 52 % del valor. Ganar microsegundos no compensa un simulacro peor.</li>
+<li><b>La DyV es la alternativa exacta cuando T crece.</b> Si los tiempos se registraran en segundos o con decimales, la PD dejaría de ser viable (E6). Meet in the middle no depende de T y sigue siendo exacto hasta n ≈ 40.</li>
+<li><b>La fuerza bruta se queda como oráculo de pruebas</b>: valida a las otras tres en cientos de instancias, pero deja de ser práctica cerca de n = 25.</li>
+</ol>
+<h3>Limitaciones</h3>
+<p>Los minutos por dificultad (15 y 25) son supuestos del equipo, el historial del ejemplo es inventado y los tiempos absolutos dependen de la máquina. No se implementó ramificación y acotamiento; queda como trabajo futuro.</p>
+</section>
+
+<section id="temas">
+<h2><span class="n">06</span>Conexión con los temas del semestre</h2>
+<p class="sub">Parte de la evaluación es justificar cuándo una técnica sí es pertinente y cuándo no.</p>
+<div class="tbl"><table>
+<tr><th class="l">Unidad</th><th class="l">Técnica</th><th class="l">¿Pertinente?</th><th class="l">Cómo aparece / por qué no</th></tr>
+<tr><td class="l">U1</td><td class="l">Análisis de complejidad</td><td class="l">Sí</td><td class="l">Cada estrategia tiene su cota Θ(·), y E1–E6 la comprueban con tiempos medidos.</td></tr>
+<tr><td class="l">U2</td><td class="l">Fuerza bruta</td><td class="l">Sí</td><td class="l">Primera solución (Checkpoint 1) y oráculo de corrección.</td></tr>
+<tr><td class="l">U3</td><td class="l">Divide y vencerás</td><td class="l">Sí</td><td class="l">Meet in the middle, más el merge sort que usa para combinar. La DyV "clásica" con subproblemas independientes no aplica directo, porque las dos mitades comparten el presupuesto T. Por eso la combinación usa búsqueda binaria.</td></tr>
+<tr><td class="l">U4</td><td class="l">Programación dinámica</td><td class="l">Sí</td><td class="l">Subproblemas que se repiten (i, t). Es la estrategia elegida.</td></tr>
+<tr><td class="l">U5</td><td class="l">Voraz</td><td class="l">Parcial</td><td class="l">Se implementó para mostrar que en la mochila 0/1 no es óptima, a diferencia de Huffman (Act. 5), donde la elección voraz sí es segura.</td></tr>
+<tr><td class="l">U5</td><td class="l">Dijkstra / A*</td><td class="l">No</td><td class="l">Resuelven caminos mínimos en grafos. Elegir un subconjunto de problemas no tiene estructura de grafo con costos por arista. Forzar el modelo (estados = (i, t) como nodos) solo reproduciría la PD con más costo.</td></tr>
+</table></div>
+</section>
+
+<section id="evidencias">
+<h2><span class="n">07</span>Evidencias del desarrollo</h2>
+<div class="grid g2">
+<div>
+<h3 style="margin-top:.5rem">Historial del proyecto</h3>
+<ul class="tl">
+<li><span class="d">12–18 oct</span><br>Primer avance, del problema a los objetivos y CP 00 (planeación, objetivos y alcance).</li>
+<li><span class="d">1 nov</span><br>Se crea el repositorio y el tablero de GitHub Projects.</li>
+<li><span class="d">3 nov</span><br>UI inicial con Node y alcance del MVP. PR #31, #32 y #2 (José Eduardo).</li>
+<li><span class="d">4 nov</span><br>MVP completo de InterviewCoach y correcciones. PR #34 y #35 (Said).</li>
+<li><span class="d">16–19 nov</span><br>Checkpoint 1: problema, FODA, backlog y fuerza bruta.</li>
+<li><span class="d">23–26 nov · 30 nov</span><br>Checkpoint 2: voraz y PD, experimentos E1–E4 y gráficas (PR #37).</li>
+<li><span class="d">30 nov – 4 dic</span><br>Entrega final: divide y vencerás (meet in the middle), experimentos E5–E6, este reporte y la presentación.</li>
+</ul>
+</div>
+<div>
+<h3 style="margin-top:.5rem">Pruebas y documentación</h3>
+<ul>
+<li><a href="https://github.com/MrDeveloper25/InterviewCoach/blob/main/analisis/seleccion.test.js">Pruebas de las estrategias</a> (<code>analisis/seleccion.test.js</code>) y pruebas de la app en <code>tests/</code>.</li>
+<li><a href="https://github.com/MrDeveloper25/InterviewCoach/commits/main">Historial de commits</a> y <a href="https://github.com/MrDeveloper25/InterviewCoach/pulls?q=is%3Apr">pull requests</a>.</li>
+<li><a href="https://github.com/users/MrDeveloper25/projects/12">Tablero del proyecto (backlog)</a>.</li>
+<li><a href="https://github.com/MrDeveloper25/InterviewCoach/blob/main/docs/pruebas-internas.md">Pruebas internas de la app</a>, <a href="https://github.com/MrDeveloper25/InterviewCoach/blob/main/docs/manual-usuario.md">manual de usuario</a> y <a href="https://github.com/MrDeveloper25/InterviewCoach/blob/main/docs/analisis-formato-entrevistas.md">análisis del formato de entrevistas</a>.</li>
+<li>Datos crudos de cada experimento: <a href="datos/e1_tiempo_vs_n.csv">E1</a> · <a href="datos/e2_n_grande.csv">E2</a> · <a href="datos/e3_pd_vs_T.csv">E3</a> · <a href="datos/e4_calidad_voraz.csv">E4</a> · <a href="datos/e5_mitm_vs_pd_n.csv">E5</a> · <a href="datos/e6_mitm_vs_pd_T.csv">E6</a> · <a href="datos/entorno.json">entorno</a>.</li>
+</ul>
+<pre>$ npm test
+# tests 67
+# pass 67
+# fail 0</pre>
+</div>
+</div>
+</section>
+
+<section id="enlaces">
+<h2><span class="n">08</span>Enlaces</h2>
+<div class="grid g3">
+<a class="card" href="/" style="text-decoration:none"><b>Despliegue (Vercel)</b><br><span class="mono" style="color:var(--mute)">interviewcoach-drab.vercel.app</span></a>
+<a class="card" href="https://github.com/MrDeveloper25/InterviewCoach" style="text-decoration:none"><b>Repositorio</b><br><span class="mono" style="color:var(--mute)">github.com/MrDeveloper25/InterviewCoach</span></a>
+<a class="card" href="https://github.com/MrDeveloper25/InterviewCoach/tree/main/analisis" style="text-decoration:none"><b>Análisis algorítmico</b><br><span class="mono" style="color:var(--mute)">/analisis · código, pruebas y datos</span></a>
+</div>
+</section>
+
+</main>
+<footer><div class="in">InterviewCoach · Proyecto algorítmico final 2026B · Análisis de Algoritmos · Arturo Said González Mercado, José Eduardo González Hernández y Leonardo Axel Luna Nochebuena.</div></footer>
+</body>
+</html>
