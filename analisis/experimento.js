@@ -1,4 +1,4 @@
-// Experimentos del Checkpoint 2. Escribe CSV en analisis/resultados/.
+// Experimentos del Checkpoint 2 (E1-E4) y de la entrega final (E5-E6). Escribe CSV en analisis/resultados/.
 // Uso: node analisis/experimento.js            (completo, ~1-2 min)
 //      node analisis/experimento.js --rapido   (menos repeticiones, para probar)
 const fs = require('fs');
@@ -39,10 +39,10 @@ function writeCsv(name, rows) {
 }
 
 const SEEDS = FAST ? [1, 2] : [1, 2, 3, 4, 5];
-const STRATEGIES = { fuerza_bruta: sel.bruteForce, voraz: sel.greedy, pd: sel.dynamicProgramming };
+const STRATEGIES = { fuerza_bruta: sel.bruteForce, voraz: sel.greedy, pd: sel.dynamicProgramming, dyv_mitm: sel.meetInTheMiddle };
 
-// E1. Tiempo contra n con las tres estrategias (instancias realistas, T = 40 % del tiempo total).
-console.log('E1: tiempo contra n (las tres estrategias)');
+// E1. Tiempo contra n con las cuatro estrategias (instancias realistas, T = 40 % del tiempo total).
+console.log('E1: tiempo contra n (las cuatro estrategias)');
 const e1 = [];
 const maxBF = FAST ? 18 : 24;
 for (let n = 2; n <= maxBF; n += 2) {
@@ -110,6 +110,39 @@ for (const [tipo, make] of [['realista', gen.realistic], ['general', gen.uniform
   }
 }
 writeCsv('e4_calidad_voraz.csv', e4);
+
+// E5. Las dos exactas que escalan más allá de la fuerza bruta: meet in the middle (DyV) y PD, n = 20..40.
+console.log('E5: meet in the middle y PD con n de 20 a 40');
+const e5 = [];
+const midN = FAST ? [20, 26, 32] : [20, 24, 28, 32, 36, 40];
+for (const n of midN) {
+  for (const seed of SEEDS) {
+    const { items, budget } = gen.realistic(n, 3000 + 10 * n + seed);
+    e5.push({ n, semilla: seed, T: budget, estrategia: 'dyv_mitm', ms: timeIt(() => sel.meetInTheMiddle(items, budget), { minMs: 1, batches: 3 }).toFixed(6) });
+    e5.push({ n, semilla: seed, T: budget, estrategia: 'pd', ms: timeIt(() => sel.dynamicProgramming(items, budget)).toFixed(6) });
+  }
+  process.stdout.write('  n=' + n + ' ');
+}
+console.log();
+writeCsv('e5_mitm_vs_pd_n.csv', e5);
+
+// E6. n = 30 fijo y T creciente (minutos escalados ×1 … ×10 000, como pasar de minutos a
+// fracciones de segundo). La PD crece con T; meet in the middle no depende de T.
+console.log('E6: meet in the middle contra PD con n = 30 y T creciente');
+const e6 = [];
+const bigFactors = FAST ? [1, 100, 1000] : [1, 3, 10, 30, 100, 300, 1000, 3000, 10000];
+for (const k of bigFactors) {
+  for (const seed of SEEDS.slice(0, 3)) {
+    const base = gen.realistic(30, 800 + seed);
+    const items = base.items.map((it) => ({ ...it, minutes: it.minutes * k }));
+    const budget = base.budget * k;
+    e6.push({ factor: k, semilla: seed, n: 30, T: budget, estrategia: 'dyv_mitm', ms: timeIt(() => sel.meetInTheMiddle(items, budget), { minMs: 1, batches: 3 }).toFixed(6) });
+    e6.push({ factor: k, semilla: seed, n: 30, T: budget, estrategia: 'pd', ms: timeIt(() => sel.dynamicProgramming(items, budget), { minMs: 1, batches: 3 }).toFixed(6) });
+  }
+  process.stdout.write('  x' + k + ' ');
+}
+console.log();
+writeCsv('e6_mitm_vs_pd_T.csv', e6);
 
 fs.writeFileSync(path.join(OUT, 'entorno.json'), JSON.stringify({
   fecha: new Date().toISOString(),
