@@ -44,6 +44,7 @@ input.field{background:var(--bg);border:1px solid var(--line);border-radius:10px
     <button class="tab" :class="view==='home'&&'on'" @click="view='home'">Inicio</button>
     <button class="tab" :class="(view==='setup'||view==='sim')&&'on'" @click="view=session?'sim':'setup'">Simulacro</button>
     <button class="tab" :class="view==='dash'&&'on'" @click="view='dash'">Mi progreso</button>
+    <a class="tab" href="reporte.html">Reporte del proyecto</a>
     <button class="btn2 ml-2" @click="toggleTheme()" aria-label="Cambiar tema">Tema</button>
   </nav>
 </header>
