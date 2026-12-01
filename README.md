@@ -36,8 +36,21 @@ Diseñar y desarrollar una plataforma web de entrenamiento para entrevistas téc
 4. Calcular un puntaje con base en los casos aprobados y las pistas usadas, y mostrar resultados por problema.
 5. Registrar el historial y mostrar el puntaje por tema, el tiempo promedio, la evolución y una recomendación.
 6. Evaluar con 8 a 10 usuarios la mejora de puntaje y de confianza entre el primer y el segundo simulacro. *(Pendiente de realizarse; ver [el protocolo](docs/prueba-usuarios.md).)*
+7. Modelar la selección de problemas del simulacro como mochila 0/1, resolverla con cuatro estrategias del curso (fuerza bruta, voraz, programación dinámica y divide y vencerás) y justificar con mediciones cuál conviene. *(Cumplido: se eligió programación dinámica; ver [el reporte](https://interviewcoach-drab.vercel.app/reporte/).)*
 
-El objetivo original incluía rutas de estudio personalizadas por empresa y por rama. Se ajustó al alcance del MVP: una sola rama y una recomendación sencilla en lugar de un plan de estudio.
+### Estado de los objetivos
+
+| Objetivo | Estado | Evidencia |
+| --- | --- | --- |
+| 1. Formato de entrevista | Cumplido | [docs/analisis-formato-entrevistas.md](docs/analisis-formato-entrevistas.md) |
+| 2. Banco de 8 problemas | Cumplido | [data/problems.js](data/problems.js), [tests/problems.test.js](tests/problems.test.js) |
+| 3. Simulacro con temporizador y ejecución segura | Cumplido | [docs/pruebas-internas.md](docs/pruebas-internas.md) |
+| 4. Puntaje y resultados | Cumplido | [docs/manual-usuario.md](docs/manual-usuario.md) |
+| 5. Historial, progreso y recomendación | Cumplido (recomendación sencilla, sin plan de estudio) | [docs/manual-usuario.md](docs/manual-usuario.md) |
+| 6. Prueba con usuarios | Pendiente | [docs/prueba-usuarios.md](docs/prueba-usuarios.md) |
+| 7. Selección algorítmica de problemas | Cumplido | [analisis/](analisis/README.md), [docs/reporte-final.md](docs/reporte-final.md) |
+
+El objetivo original incluía rutas de estudio personalizadas por empresa y por rama. Se ajustó al alcance del MVP: una sola rama y una recomendación sencilla en lugar de un plan de estudio. El objetivo 7 se agregó para el proyecto algorítmico final de Análisis de Algoritmos 2026B.
 
 ## Alcance del MVP
 

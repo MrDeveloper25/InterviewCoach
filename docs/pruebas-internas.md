@@ -41,4 +41,7 @@ Ejecutadas el 4 de noviembre de 2026 en el navegador integrado basado en Chromiu
 ## Pendiente
 
 - **Probar en Firefox y Safari.** Solo se ha probado en Chromium, y el issue pide distintos navegadores.
-- **Probar el despliegue en Vercel.** Solo se ha probado con el servidor local.
+
+## Hecho después
+
+- **Despliegue en Vercel probado (30 nov 2026).** La app, `/api/problems` (8 problemas) y `/reporte/` responden en https://interviewcoach-drab.vercel.app sin iniciar sesión.
